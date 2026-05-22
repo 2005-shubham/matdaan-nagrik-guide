@@ -12,6 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -38,16 +41,20 @@
       <span class="nav-title">VoteSmart <span class="ai-badge">AI</span></span>
     </div>
     <div class="nav-links">
-      <a href="#journey" class="nav-link" onclick="navigate('journey')">Journey</a>
-      <a href="#timeline" class="nav-link" onclick="navigate('timeline')">Timeline</a>
-      <a href="#quiz" class="nav-link" onclick="navigate('quiz')">Quiz</a>
-      <a href="#chatbot" class="nav-link" onclick="navigate('chatbot')">AI Chat</a>
+      <a href="#journey" class="nav-link" onclick="navigate('journey')" data-i18n="nav-journey">Journey</a>
+      <a href="#timeline" class="nav-link" onclick="navigate('timeline')" data-i18n="nav-timeline">Timeline</a>
+      <a href="#quiz" class="nav-link" onclick="navigate('quiz')" data-i18n="nav-quiz">Quiz</a>
+      <a href="#chatbot" class="nav-link" onclick="navigate('chatbot')" data-i18n="nav-chat">AI Chat</a>
     </div>
     <div class="nav-state-badge" id="navStateBadge">🗺️ All India</div>
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Day / Night">
       <span class="theme-icon-sun">☀️</span>
       <span class="theme-icon-moon">🌙</span>
       <span class="theme-label" id="themeLabel">Day</span>
+    </button>
+    <button class="lang-switch" id="langSwitch" onclick="toggleLanguage()" title="Switch Language / भाषा बदलें">
+      <span class="lang-switch-icon">🌐</span>
+      <span class="lang-switch-label" id="langSwitchLabel">हिं</span>
     </button>
     <button class="nav-menu-btn" id="navMenuBtn" onclick="toggleMobileMenu()">
       <span></span><span></span><span></span>
@@ -56,10 +63,10 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#" onclick="navigate('journey'); toggleMobileMenu()">🗺️ Journey</a>
-    <a href="#" onclick="navigate('timeline'); toggleMobileMenu()">📅 Timeline</a>
-    <a href="#" onclick="navigate('quiz'); toggleMobileMenu()">🏆 Quiz</a>
-    <a href="#" onclick="navigate('chatbot'); toggleMobileMenu()">🤖 AI Chat</a>
+    <a href="#" onclick="navigate('journey'); toggleMobileMenu()" data-i18n="mob-journey">🗺️ Journey</a>
+    <a href="#" onclick="navigate('timeline'); toggleMobileMenu()" data-i18n="mob-timeline">📅 Timeline</a>
+    <a href="#" onclick="navigate('quiz'); toggleMobileMenu()" data-i18n="mob-quiz">🏆 Quiz</a>
+    <a href="#" onclick="navigate('chatbot'); toggleMobileMenu()" data-i18n="mob-chat">🤖 AI Chat</a>
   </div>
 
   <!-- ===== FUN FACTS TICKER ===== -->
@@ -114,39 +121,39 @@
     <div class="hero-content">
       <div class="hero-badge animate-in" style="--delay:0s">
         <span class="badge-dot"></span>
-        🇮🇳 भारत के मतदाताओं के लिए — Free & AI-Powered
+        <span data-i18n="hero-badge">🇮🇳 भारत के मतदाताओं के लिए — Free & AI-Powered</span>
       </div>
       <h1 class="hero-title animate-in" style="--delay:0.1s">
-        <span class="hindi-accent">स्मार्ट मतदान।</span><br/>
-        <span class="gradient-text">Vote with Confidence!</span>
+        <span class="hindi-accent" data-i18n="hero-title-hi">स्मार्ट मतदान।</span><br/>
+        <span class="gradient-text" data-i18n="hero-title">Vote with Confidence!</span>
       </h1>
       <p class="hero-subtitle animate-in" style="--delay:0.2s">
-        Your AI companion that guides you through the entire Indian voting process — from eligibility to casting your ballot — in just a few simple steps. <strong style="color:var(--saffron-lt)">Bilkul free. No sign-up needed.</strong>
+        <span data-i18n="hero-sub">Your AI companion that guides you through the entire Indian voting process — from eligibility to casting your ballot — in just a few simple steps.</span> <strong style="color:var(--saffron-lt)" data-i18n="hero-sub-bold">Bilkul free. No sign-up needed.</strong>
       </p>
       <div class="hero-actions animate-in" style="--delay:0.3s">
         <button class="btn-primary btn-pulse" onclick="navigate('journey')" id="startJourneyBtn">
-          <span>शुरू करें — Start Journey</span>
+          <span data-i18n="hero-btn-start">शुरू करें — Start Journey</span>
           <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
         </button>
         <button class="btn-ghost" onclick="navigate('chatbot')" id="askAiBtn">
           <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/></svg>
-          VIVA से पूछें
+          <span data-i18n="hero-btn-viva">VIVA से पूछें</span>
         </button>
       </div>
       <div class="hero-stats animate-in" style="--delay:0.4s">
         <div class="stat-item">
           <span class="stat-num">97Cr+</span>
-          <span class="stat-label">Registered Voters</span>
+          <span class="stat-label" data-i18n="stat-1">Registered Voters</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-num">6</span>
-          <span class="stat-label">सरल Steps</span>
+          <span class="stat-label" data-i18n="stat-2">सरल Steps</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-num">100%</span>
-          <span class="stat-label">बिल्कुल मुफ़्त</span>
+          <span class="stat-label" data-i18n="stat-3">बिल्कुल मुफ़्त</span>
         </div>
       </div>
     </div>
@@ -184,12 +191,12 @@
     <div class="container">
       <div class="state-picker-card">
         <div class="sp-left">
-          <h2>🗺️ अपने राज्य के अनुसार जानें</h2>
-          <p>Personalize for your State — get local election info & polling details.</p>
+          <h2 data-i18n="sp-title">🗺️ अपने राज्य के अनुसार जानें</h2>
+          <p data-i18n="sp-sub">Personalize for your State — get local election info & polling details.</p>
         </div>
         <div class="sp-right">
           <select id="stateSelect" class="state-select" onchange="updateState()">
-            <option value="">अपना राज्य चुनें / Select State</option>
+            <option value="" data-i18n="sp-default">अपना राज्य चुनें / Select State</option>
             <option value="Andhra Pradesh">Andhra Pradesh</option>
             <option value="Arunachal Pradesh">Arunachal Pradesh</option>
             <option value="Assam">Assam</option>
@@ -222,7 +229,7 @@
             <option value="Jammu & Kashmir">Jammu & Kashmir</option>
           </select>
           <div class="state-info" id="stateInfo"></div>
-          <a href="https://voters.eci.gov.in" target="_blank" rel="noopener" class="register-now-btn" id="registerNowBtn" style="display:none;">📝 Register Now on ECI Portal ↗</a>
+          <a href="https://voters.eci.gov.in" target="_blank" rel="noopener" class="register-now-btn" id="registerNowBtn" style="display:none;" data-i18n="sp-register">📝 Register Now on ECI Portal ↗</a>
         </div>
       </div>
     </div>
@@ -232,9 +239,9 @@
   <section class="section journey-section" id="journey">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">🗺️ Guided Journey</div>
-        <h2 class="section-title">Your Path to Voting</h2>
-        <p class="section-sub">Six simple steps. Zero confusion. Complete guidance.</p>
+        <div class="section-tag" data-i18n="journey-tag">🗺️ Guided Journey</div>
+        <h2 class="section-title" data-i18n="journey-title">Your Path to Voting</h2>
+        <p class="section-sub" data-i18n="journey-sub">Six simple steps. Zero confusion. Complete guidance.</p>
       </div>
 
       <!-- Progress Bar -->
@@ -253,10 +260,10 @@
 
       <!-- Navigation Buttons -->
       <div class="journey-nav">
-        <button class="btn-outline" id="prevStepBtn" onclick="changeStep(-1)" disabled>
+        <button class="btn-outline" id="prevStepBtn" onclick="changeStep(-1)" disabled data-i18n="btn-prev">
           ← Previous
         </button>
-        <button class="btn-primary" id="nextStepBtn" onclick="changeStep(1)">
+        <button class="btn-primary" id="nextStepBtn" onclick="changeStep(1)" data-i18n="btn-next">
           Next Step →
         </button>
       </div>
@@ -267,9 +274,9 @@
   <section class="section timeline-section" id="timeline">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">📅 Smart Timeline</div>
-        <h2 class="section-title">Election Calendar</h2>
-        <p class="section-sub">Never miss a deadline. Stay ahead with our smart countdown tracker.</p>
+        <div class="section-tag" data-i18n="timeline-tag">📅 Smart Timeline</div>
+        <h2 class="section-title" data-i18n="timeline-title">Election Calendar</h2>
+        <p class="section-sub" data-i18n="timeline-sub">Never miss a deadline. Stay ahead with our smart countdown tracker.</p>
       </div>
 
       <div class="timeline-grid">
@@ -282,7 +289,7 @@
 
       <!-- Reminder Section -->
       <div class="reminder-section">
-        <h3>📣 Set Smart Reminders</h3>
+        <h3 data-i18n="reminder-h">📣 Set Smart Reminders</h3>
         <div class="reminder-buttons" id="reminderButtons"></div>
       </div>
     </div>
@@ -292,9 +299,9 @@
   <section class="dyk-section" id="didYouKnow">
     <div class="container">
       <div class="section-header" style="margin-bottom:32px;">
-        <div class="section-tag">🧠 भारत का चुनाव</div>
-        <h2 class="section-title" style="font-size:1.8rem;">Did You Know? — क्या आप जानते हैं?</h2>
-        <p class="section-sub">Tap any card to read the same fact in Hindi 🇮🇳</p>
+        <div class="section-tag" data-i18n="dyk-tag">🧠 भारत का चुनाव</div>
+        <h2 class="section-title" style="font-size:1.8rem;" data-i18n="dyk-title">Did You Know? — क्या आप जानते हैं?</h2>
+        <p class="section-sub" data-i18n="dyk-sub">Tap any card to read the same fact in Hindi 🇮🇳</p>
       </div>
       <div class="dyk-grid" id="dykGrid"></div>
     </div>
@@ -304,9 +311,9 @@
   <section class="section quiz-section" id="quiz">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">🏆 Gamified Learning</div>
-        <h2 class="section-title">Election IQ Challenge 🧠</h2>
-        <p class="section-sub">10 सवाल — 100 अंक — Earn your Voter Badge!</p>
+        <div class="section-tag" data-i18n="quiz-tag">🏆 Gamified Learning</div>
+        <h2 class="section-title" data-i18n="quiz-title">Election IQ Challenge 🧠</h2>
+        <p class="section-sub" data-i18n="quiz-sub">10 सवाल — 100 अंक — Earn your Voter Badge!</p>
       </div>
       <div class="quiz-container" id="quizContainer"></div>
     </div>
@@ -316,22 +323,22 @@
   <section class="section chatbot-section" id="chatbot">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">🤖 AI Assistant</div>
-        <h2 class="section-title">Ask VIVA — Your Voting AI</h2>
-        <p class="section-sub">Get instant, beginner-friendly answers to all your voting questions.</p>
+        <div class="section-tag" data-i18n="chat-tag">🤖 AI Assistant</div>
+        <h2 class="section-title" data-i18n="chat-title">Ask VIVA — Your Voting AI</h2>
+        <p class="section-sub" data-i18n="chat-sub">Get instant, beginner-friendly answers to all your voting questions.</p>
       </div>
       <div class="chatbot-layout">
         <div class="chatbot-sidebar">
-          <h3>💡 Quick Questions</h3>
+          <h3 data-i18n="chat-sidebar-h">💡 Quick Questions</h3>
           <div class="quick-questions" id="quickQuestions"></div>
           <div class="chatbot-tips">
-            <h4>🧠 VIVA can help with:</h4>
+            <h4 data-i18n="chat-tips-h">🧠 VIVA can help with:</h4>
             <ul>
-              <li>Voter registration process</li>
-              <li>Required documents</li>
-              <li>Polling booth info</li>
-              <li>EVM & VVPAT explained</li>
-              <li>Candidate info</li>
+              <li data-i18n="chat-tip-1">Voter registration process</li>
+              <li data-i18n="chat-tip-2">Required documents</li>
+              <li data-i18n="chat-tip-3">Polling booth info</li>
+              <li data-i18n="chat-tip-4">EVM & VVPAT explained</li>
+              <li data-i18n="chat-tip-5">Candidate info</li>
             </ul>
           </div>
         </div>
@@ -355,8 +362,8 @@
                 </svg>
               </div>
               <div class="welcome-text">
-                <h4>नमस्ते! I'm VIVA! 🙏</h4>
-                <p>Your Virtual Indian Voting Assistant — वर्चुअल भारतीय मतदान सहायक. Ask me anything about the election process!</p>
+                <h4 data-i18n="viva-name">नमस्ते! I'm VIVA! 🙏</h4>
+                <p data-i18n="viva-intro">Your Virtual Indian Voting Assistant — वर्चుअल भारतीय मतदान सहायक. Ask me anything about the election process!</p>
                 <div class="viva-lang-toggle">
                   <button class="lang-btn active" onclick="setVivaLang('en')" id="langEn">English</button>
                   <button class="lang-btn" onclick="setVivaLang('hi')" id="langHi">हिंदी</button>
@@ -408,26 +415,26 @@
           <p>Empowering India's voters with AI-guided, step-by-step election literacy. Antigravity — effortless civic participation.</p>
         </div>
         <div class="footer-links">
-          <h4>Quick Links</h4>
+          <h4 data-i18n="ft-links">Quick Links</h4>
           <a href="#" onclick="navigate('journey')">Voting Journey</a>
           <a href="#" onclick="navigate('timeline')">Election Timeline</a>
           <a href="#" onclick="navigate('quiz')">Take the Quiz</a>
           <a href="#" onclick="navigate('chatbot')">AI Assistant</a>
         </div>
         <div class="footer-links">
-          <h4>Official Resources</h4>
+          <h4 data-i18n="ft-resources">Official Resources</h4>
           <a href="https://voters.eci.gov.in" target="_blank" rel="noopener">Voters' Portal (ECI) ↗</a>
           <a href="https://eci.gov.in" target="_blank" rel="noopener">Election Commission ↗</a>
           <a href="https://electoralsearch.eci.gov.in" target="_blank" rel="noopener">Electoral Search ↗</a>
           <a href="https://www.1950.in" target="_blank" rel="noopener">Voter Helpline 1950 ↗</a>
         </div>
         <div class="footer-links">
-          <h4>Disclaimer</h4>
-          <p class="footer-disclaimer">This is an educational tool. For official information, visit eci.gov.in. Data shown is for educational purposes only.</p>
+          <h4 data-i18n="ft-disclaimer-h">Disclaimer</h4>
+          <p class="footer-disclaimer" data-i18n="ft-disclaimer">This is an educational tool. For official information, visit eci.gov.in. Data shown is for educational purposes only.</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>🇮🇳 भारत के मतदाताओं के लिए ❤️ से बना | VoteSmart AI — Antigravity Civic Tech</p>
+        <p data-i18n="ft-bottom">🇮🇳 भारत के मतदाताओं के लिए ❤️ से बना | VoteSmart AI — Antigravity Civic Tech</p>
       </div>
     </div>
   </footer>

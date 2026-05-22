@@ -4,6 +4,88 @@
 
 'use strict';
 
+/* ── LANGUAGE SYSTEM ───────────────────────────────────────────── */
+let currentLang = 'en';
+
+const TRANSLATIONS = {
+  en: {
+    'nav-journey': 'Journey', 'nav-timeline': 'Timeline', 'nav-quiz': 'Quiz', 'nav-chat': 'AI Chat',
+    'mob-journey': '🗺️ Journey', 'mob-timeline': '📅 Timeline', 'mob-quiz': '🏆 Quiz', 'mob-chat': '🤖 AI Chat',
+    'hero-badge': '🇮🇳 For India\'s Voters — Free & AI-Powered',
+    'hero-title-hi': 'स्मार्ट मतदान।',
+    'hero-title': 'Vote with Confidence!',
+    'hero-sub': 'Your AI companion that guides you through the entire Indian voting process — from eligibility to casting your ballot — in just a few simple steps.',
+    'hero-sub-bold': 'Bilkul free. No sign-up needed.',
+    'hero-btn-start': 'शुरू करें — Start Journey',
+    'hero-btn-viva': 'Ask VIVA',
+    'stat-1': 'Registered Voters', 'stat-2': 'Simple Steps', 'stat-3': 'Completely Free',
+    'sp-title': '🗺️ Know by Your State',
+    'sp-sub': 'Personalize for your State — get local election info & polling details.',
+    'sp-default': 'Select Your State', 'sp-register': '📝 Register Now on ECI Portal ↗',
+    'journey-tag': '🗺️ Guided Journey', 'journey-title': 'Your Path to Voting',
+    'journey-sub': 'Six simple steps. Zero confusion. Complete guidance.',
+    'btn-prev': '← Previous', 'btn-next': 'Next Step →',
+    'timeline-tag': '📅 Smart Timeline', 'timeline-title': 'Election Calendar',
+    'timeline-sub': 'Never miss a deadline. Stay ahead with our smart countdown tracker.',
+    'reminder-h': '📣 Set Smart Reminders',
+    'dyk-tag': '🧠 Indian Elections',
+    'dyk-title': 'Did You Know?',
+    'dyk-sub': 'Tap any card to read the same fact in Hindi 🇮🇳',
+    'quiz-tag': '🏆 Gamified Learning', 'quiz-title': 'Election IQ Challenge 🧠',
+    'quiz-sub': '10 Questions — 100 Points — Earn your Voter Badge!',
+    'chat-tag': '🤖 AI Assistant', 'chat-title': 'Ask VIVA — Your Voting AI',
+    'chat-sub': 'Get instant, beginner-friendly answers to all your voting questions.',
+    'chat-sidebar-h': '💡 Quick Questions',
+    'chat-tips-h': '🧠 VIVA can help with:',
+    'chat-tip-1': 'Voter registration process', 'chat-tip-2': 'Required documents',
+    'chat-tip-3': 'Polling booth info', 'chat-tip-4': 'EVM & VVPAT explained',
+    'chat-tip-5': 'Candidate info',
+    'viva-name': 'Namaste! I\'m VIVA! 🙏',
+    'viva-intro': 'Your Virtual Indian Voting Assistant — वर्चుअल भारतीय मतदान सहायक. Ask me anything about the election process!',
+    'ft-links': 'Quick Links', 'ft-resources': 'Official Resources', 'ft-disclaimer-h': 'Disclaimer',
+    'ft-disclaimer': 'This is an educational tool. For official information, visit eci.gov.in. Data shown is for educational purposes only.',
+    'ft-bottom': '🇮🇳 Made with ❤️ for India\'s Voters | VoteSmart AI — Antigravity Civic Tech',
+  },
+  hi: {
+    'nav-journey': 'यात्रा', 'nav-timeline': 'समयरेखा', 'nav-quiz': 'प्रश्नोत्तरी', 'nav-chat': 'AI चैट',
+    'mob-journey': '🗺️ यात्रा', 'mob-timeline': '📅 समयरेखा', 'mob-quiz': '🏆 प्रश्नोत्तरी', 'mob-chat': '🤖 AI चैट',
+    'hero-badge': '🇮🇳 भारत के मतदाताओं के लिए — निःशुल्क और AI-संचालित',
+    'hero-title-hi': 'स्मार्ट मतदान।',
+    'hero-title': 'आत्मविश्वास से मतदान करें!',
+    'hero-sub': 'आपका AI साथी जो पूरी भारतीय मतदान प्रक्रिया में मार्गदर्शन करता है — पात्रता से मतदान तक — कुछ आसान चरणों में।',
+    'hero-sub-bold': 'बिल्कुल मुफ़्त। कोई साइन-अप नहीं।',
+    'hero-btn-start': 'शुरू करें',
+    'hero-btn-viva': 'VIVA से पूछें',
+    'stat-1': 'पंजीकृत मतदाता', 'stat-2': 'आसान चरण', 'stat-3': 'पूर्णतः मुफ़्त',
+    'sp-title': '🗺️ अपने राज्य के अनुसार जानें',
+    'sp-sub': 'अपने राज्य के लिए जानकारी प्राप्त करें — स्थानीय चुनाव जानकारी और मतदान केंद्र विवरण।',
+    'sp-default': 'अपना राज्य चुनें', 'sp-register': '📝 ECI पोर्टल पर पंजीकरण करें ↗',
+    'journey-tag': '🗺️ निर्देशित यात्रा', 'journey-title': 'मतदान का आपका मार्ग',
+    'journey-sub': 'छह सरल चरण। कोई भ्रम नहीं। पूरा मार्गदर्शन।',
+    'btn-prev': '← पिछला', 'btn-next': 'अगला चरण →',
+    'timeline-tag': '📅 स्मार्ट समयरेखा', 'timeline-title': 'चुनाव कैलेंडर',
+    'timeline-sub': 'कोई समय-सीमा न चूकें। हमारे स्मार्ट काउंटडाउन ट्रैकर के साथ आगे रहें।',
+    'reminder-h': '📣 स्मार्ट रिमाइंडर सेट करें',
+    'dyk-tag': '🧠 भारत का चुनाव',
+    'dyk-title': 'क्या आप जानते हैं?',
+    'dyk-sub': 'किसी भी कार्ड पर टैप करें उसे अंग्रेज़ी में पढ़ने के लिए 🇮🇳',
+    'quiz-tag': '🏆 खेल-खेल में सीखें', 'quiz-title': 'चुनाव IQ चुनौती 🧠',
+    'quiz-sub': '10 सवाल — 100 अंक — अपना मतदाता बैज अर्जित करें!',
+    'chat-tag': '🤖 AI सहायक', 'chat-title': 'VIVA से पूछें — आपका मतदान AI',
+    'chat-sub': 'अपने सभी मतदान संबंधी प्रश्नों के तुरंत, सरल उत्तर पाएं।',
+    'chat-sidebar-h': '💡 त्वरित प्रश्न',
+    'chat-tips-h': '🧠 VIVA इनमें मदद कर सकता है:',
+    'chat-tip-1': 'मतदाता पंजीकरण प्रक्रिया', 'chat-tip-2': 'आवश्यक दस्तावेज़',
+    'chat-tip-3': 'मतदान केंद्र जानकारी', 'chat-tip-4': 'EVM और VVPAT समझें',
+    'chat-tip-5': 'उम्मीदवार जानकारी',
+    'viva-name': 'नमस्ते! मैं VIVA हूँ! 🙏',
+    'viva-intro': 'आपका वर्चుअल भारतीय मतदान सहायक। चुनाव प्रक्रिया के बारे में कुछ भी पूछें!',
+    'ft-links': 'त्वरित लिंक', 'ft-resources': 'आधिकारिक संसाधन', 'ft-disclaimer-h': 'अस्वीकृति',
+    'ft-disclaimer': 'यह एक शैक्षणिक उपकरण है। आधिकारिक जानकारी के लिए eci.gov.in पर जाएं। दिखाया गया डेटा केवल शैक्षणिक उद्देश्यों के लिए है।',
+    'ft-bottom': '🇮🇳 भारत के मतदाताओं के लिए ❤️ से बना | VoteSmart AI — Antigravity Civic Tech',
+  }
+};
+
 /* ── JOURNEY DATA ────────────────────────────────────────────── */
 const JOURNEY_STEPS = [
   {
@@ -307,6 +389,7 @@ let appState = {
 document.addEventListener('DOMContentLoaded', () => {
   loadState();
   initTheme();
+  initLanguage();
   initCursor();
   initNavbar();
   initHeroParticles();
@@ -415,24 +498,43 @@ function initTicker() {
 function initDYK() {
   const grid = document.getElementById('dykGrid');
   if (!grid) return;
+
+  const isHindi = currentLang === 'hi';
+  const hint1 = isHindi ? 'English में पढ़ने के लिए टैप करें 🔄' : 'Tap for Hindi 🔄';
+  const hint2 = isHindi ? 'वापस पलटें' : 'Tap to flip back';
+
   grid.innerHTML = DYK_CARDS.map(c => `
-    <div class="dyk-card" onclick="this.classList.toggle('flipped')">
+    <div class="dyk-card">
       <div class="dyk-inner">
         <div class="dyk-front">
           <div class="dyk-icon">${c.icon}</div>
-          <h4>${c.title}</h4>
-          <p>${c.fact}</p>
-          <span class="dyk-flip-hint">Tap for Hindi 🔄</span>
+          <h4>${isHindi ? (c.title_hi || c.title) : c.title}</h4>
+          <p>${isHindi ? c.hindi : c.fact}</p>
+          <span class="dyk-flip-hint">${hint1}</span>
         </div>
         <div class="dyk-back">
           <div class="dyk-icon">${c.icon}</div>
-          <p class="dyk-hindi">${c.hindi}</p>
-          <span class="dyk-flip-hint">Tap to flip back</span>
+          <p class="dyk-hindi">${isHindi ? c.fact : c.hindi}</p>
+          <span class="dyk-flip-hint">${hint2}</span>
         </div>
       </div>
     </div>
   `).join('');
+
+  // One-card-at-a-time: clicking a second card auto-unflips the first
+  let activeCard = null;
+  grid.querySelectorAll('.dyk-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isFlipped = card.classList.contains('flipped');
+      if (activeCard && activeCard !== card) {
+        activeCard.classList.remove('flipped'); // auto-unflip previous card
+      }
+      card.classList.toggle('flipped', !isFlipped);
+      activeCard = !isFlipped ? card : null;
+    });
+  });
 }
+
 
 /* ── STATE PICKER ────────────────────────────────────────────── */
 function updateState() {
@@ -1051,21 +1153,16 @@ function applyTheme(mode, animate) {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CUSTOM CURSOR ENGINE
-   Spring-physics ring · Tricolor particle trail · Click burst
+   CUSTOM CURSOR ENGINE  (click-burst only — system cursor shown)
    ═══════════════════════════════════════════════════════════════ */
 function initCursor() {
-  // Skip on touch-only devices
+  // Touch-only devices: nothing to do
   if (window.matchMedia('(hover:none) and (pointer:coarse)').matches) return;
 
-  const dot    = document.getElementById('cursorDot');
-  const ring   = document.getElementById('cursorRing');
   const canvas = document.getElementById('cursorCanvas');
-  if (!dot || !ring || !canvas) return;
-
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  // Resize canvas to viewport
   function resizeCanvas() {
     canvas.width  = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -1073,149 +1170,105 @@ function initCursor() {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  // Mouse state
-  let mouseX = -200, mouseY = -200;
-  // Ring spring state (lags behind)
-  let ringX = -200, ringY = -200;
-  const SPRING = 0.14; // lower = more lag
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
 
-  // Particle pool
-  const particles = [];
-
-  // Indian tricolor palette for particles
+  // Indian tricolor palette
   const PARTICLE_COLORS = [
-    '#FF6B35', '#FF8C5A', '#FFB347',   // Saffron shades
+    '#FF6B35', '#FF8C5A', '#FFB347',   // Saffron
     '#ffffff', '#e8f0ff',               // White
-    '#138808', '#1AAD0A', '#4deb3d',   // Green shades
-    '#1447A0', '#4a7dd4',              // Ashoka blue
+    '#138808', '#1AAD0A', '#4deb3d',   // Green
+    '#1447A0', '#4a7dd4',              // Ashoka Blue
   ];
 
-  // Track mouse
-  let lastX = -200, lastY = -200, moved = false;
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+  const particles = [];
 
-    // Move dot immediately
-    dot.style.left = mouseX + 'px';
-    dot.style.top  = mouseY + 'px';
-
-    // Spawn particles on significant movement
-    const dx = mouseX - lastX, dy = mouseY - lastY;
-    const dist = Math.sqrt(dx*dx + dy*dy);
-    if (dist > 6) {
-      spawnParticles(mouseX, mouseY, Math.min(3, Math.floor(dist / 8)));
-      lastX = mouseX; lastY = mouseY;
-    }
-    moved = true;
-  });
-
-  // Hide when leaving window
-  window.addEventListener('mouseleave', () => {
-    dot.style.opacity  = '0';
-    ring.style.opacity = '0';
-  });
-  window.addEventListener('mouseenter', () => {
-    dot.style.opacity  = '1';
-    ring.style.opacity = '1';
-  });
-
-  // Hover detection on interactive elements
-  const interactiveSelector = 'a, button, input, select, textarea, .quiz-option, .checklist-item, .quick-q, .dyk-card, .step-pill, .reminder-btn, .share-btn, .lang-btn';
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest(interactiveSelector)) {
-      document.body.classList.add('cursor-hover');
-    }
-  });
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(interactiveSelector)) {
-      document.body.classList.remove('cursor-hover');
-    }
-  });
-
-  // Click burst
-  window.addEventListener('mousedown', () => {
-    document.body.classList.add('cursor-click');
-    burstParticles(mouseX, mouseY);
-  });
-  window.addEventListener('mouseup', () => {
-    document.body.classList.remove('cursor-click');
-  });
-
-  // ─── Particle spawner ───────────────────────────────────────
-  function spawnParticles(x, y, count) {
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 1.8 + 0.4;
-      particles.push({
-        x, y,
-        vx: Math.cos(angle) * speed * 0.6,
-        vy: Math.sin(angle) * speed * 0.6 - 0.5,
-        r:  Math.random() * 3 + 1,
-        life: 1,
-        decay: Math.random() * 0.03 + 0.025,
-        color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
-        glow: Math.random() > 0.6,
-      });
-    }
-  }
-
-  // Click burst — ring of particles
   function burstParticles(x, y) {
-    const count = 18;
+    const count = 20;
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2;
-      const speed = Math.random() * 3 + 2;
-      const color = PARTICLE_COLORS[i % PARTICLE_COLORS.length];
+      const speed = Math.random() * 3.5 + 2;
       particles.push({
         x, y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        r:  Math.random() * 4 + 2,
+        r: Math.random() * 4 + 2,
         life: 1,
-        decay: Math.random() * 0.025 + 0.02,
-        color,
-        glow: true,
+        decay: Math.random() * 0.025 + 0.018,
+        color: PARTICLE_COLORS[i % PARTICLE_COLORS.length],
       });
     }
   }
 
-  // ─── Animation loop ──────────────────────────────────────────
+  window.addEventListener('mousedown', () => burstParticles(mouseX, mouseY));
+
   function tick() {
-    // Spring ring towards mouse
-    ringX += (mouseX - ringX) * SPRING;
-    ringY += (mouseY - ringY) * SPRING;
-    ring.style.left = ringX + 'px';
-    ring.style.top  = ringY + 'px';
-
-    // Draw particles
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x  += p.vx;
       p.y  += p.vy;
-      p.vy += 0.04; // gravity
-      p.vx *= 0.97; // drag
+      p.vy += 0.05;  // gravity
+      p.vx *= 0.97;  // air drag
       p.life -= p.decay;
-
       if (p.life <= 0) { particles.splice(i, 1); continue; }
-
       ctx.save();
       ctx.globalAlpha = p.life;
-      if (p.glow) {
-        ctx.shadowBlur  = 12;
-        ctx.shadowColor = p.color;
-      }
+      ctx.shadowBlur  = 14;
+      ctx.shadowColor = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.fill();
       ctx.restore();
     }
-
     requestAnimationFrame(tick);
   }
-
   tick();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LANGUAGE SYSTEM  (EN / HI full-page switch)
+   ═══════════════════════════════════════════════════════════════ */
+function initLanguage() {
+  const saved = localStorage.getItem('votesmart_lang') || 'en';
+  applyLanguage(saved, false); // silent on load
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang === 'en' ? 'hi' : 'en', true);
+}
+
+function applyLanguage(lang, showToast) {
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+
+  // Update all data-i18n text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  // Update language toggle button label (shows the OTHER language)
+  const label = document.getElementById('langSwitchLabel');
+  if (label) label.textContent = lang === 'en' ? 'हिं' : 'EN';
+
+  // Update <html lang> for accessibility
+  document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+
+  // Re-render DYK cards with correct language front/back
+  initDYK();
+
+  // Also switch VIVA chatbot language to match
+  if (lang === 'hi') setVivaLang('hi');
+  else setVivaLang('en');
+
+  localStorage.setItem('votesmart_lang', lang);
+
+  if (showToast) {
+    showToast(
+      lang === 'hi' ? 'हिंदी भाषा चालू! 🇮🇳' : 'Switched to English! 🇮🇳',
+      lang === 'hi' ? 'पूरी वेबसाइट अब हिंदी में है' : 'The entire website is now in English'
+    );
+  }
 }
