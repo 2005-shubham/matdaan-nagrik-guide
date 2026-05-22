@@ -1393,67 +1393,277 @@ body.light-mode .theme-icon-moon { opacity:0; transform: scale(0) rotate(90deg);
   animation:confetti-fall 1.5s ease-in forwards;
 }
 
-/* ── RESPONSIVE ──────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN SYSTEM
+   Breakpoints: 1280 · 1024 · 768 · 480 · 360
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── FLUID TYPOGRAPHY (works across all screen sizes) ───────── */
+.hero-title    { font-size: clamp(2rem, 5vw, 4rem); }
+.section-title { font-size: clamp(1.6rem, 4vw, 2.8rem); }
+.hero-subtitle { font-size: clamp(0.9rem, 2vw, 1.1rem); }
+
+/* ── SAFE AREA INSETS (notched phones: iPhone X+, Android) ──── */
+.navbar {
+  padding-left:  max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+.facts-ticker {
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left:   env(safe-area-inset-left);
+  padding-right:  env(safe-area-inset-right);
+}
+body {
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ── 1280px — large laptop ──────────────────────────────────── */
+@media (max-width: 1280px) {
+  .hero-content { max-width: 54%; }
+}
+
+/* ── 1024px — tablet landscape & small laptop ───────────────── */
 @media (max-width: 1024px) {
-  .hero { flex-direction:column; text-align:center; padding-top:calc(var(--nav-h) + 32px); }
-  .hero-content { max-width:100%; padding:40px 0 20px; }
-  .hero-actions { justify-content:center; }
-  .hero-stats { justify-content:center; }
-  .hero-subtitle { margin-left:auto; margin-right:auto; }
-  .hero-visual { width:100%; }
-  .timeline-grid { grid-template-columns:1fr; }
-  .footer-grid { grid-template-columns:1fr 1fr; }
-  .chatbot-layout { grid-template-columns:1fr; }
-  .chatbot-sidebar { position:static; }
-  .state-picker-card { flex-direction:column; padding:24px; }
-  .sp-right { min-width:auto; width:100%; }
-  .dyk-grid { grid-template-columns:repeat(2,1fr); }
-  .ashoka-chakra { width:300px; height:300px; opacity:0.4; }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: calc(var(--nav-h) + 40px);
+    padding-bottom: 60px;
+    gap: 40px;
+  }
+  .hero-content { max-width: 100%; padding: 0; }
+  .hero-actions { justify-content: center; }
+  .hero-stats   { justify-content: center; }
+  .hero-subtitle { margin: 0 auto; max-width: 560px; }
+  .hero-visual  { width: 100%; display: flex; justify-content: center; }
+  .hero-card-stack { width: 260px; height: 400px; }
+
+  .timeline-grid { grid-template-columns: 1fr; }
+  .footer-grid   { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  .chatbot-layout  { grid-template-columns: 1fr; gap: 24px; }
+  .chatbot-sidebar { position: static; max-height: 280px; overflow-y: auto; }
+
+  .state-picker-card { flex-direction: column; gap: 20px; padding: 28px; }
+  .sp-right { min-width: auto; width: 100%; }
+
+  .dyk-grid { grid-template-columns: repeat(2, 1fr); }
+  .ashoka-chakra { width: 300px; height: 300px; opacity: 0.35; }
 }
 
+/* ── 768px — tablet portrait & large mobile ─────────────────── */
 @media (max-width: 768px) {
-  :root { --nav-h:60px; }
-  .navbar { padding:0 20px; }
-  .nav-links { display:none; }
-  .nav-state-badge { display:none; }
-  .nav-menu-btn { display:flex; }
-  .section { padding:70px 0; }
-  .hero-title { font-size:2.2rem; }
-  .hero-card-stack { width:240px; height:380px; }
-  .hero-phone { width:180px; }
-  .floating-card { display:none; }
-  .quiz-container { padding:24px; }
-  .footer-grid { grid-template-columns:1fr; gap:32px; }
-  .progress-toast { left:16px; right:16px; bottom:56px; max-width:none; }
-  .facts-ticker { height:36px; }
-  .ticker-label { font-size:0.68rem; padding:0 10px; }
-  .ticker-item { font-size:0.72rem; padding:0 20px; }
-  .ashoka-chakra { display:none; }
-  .theme-label { display:none; }
-  .theme-toggle { padding:6px 10px; }
+  :root { --nav-h: 60px; }
+
+  /* Navbar */
+  .navbar { padding: 0 16px; }
+  .nav-links { display: none; }
+  .nav-state-badge { display: none; }
+  .nav-menu-btn { display: flex; }
+  .theme-label { display: none; }
+  .theme-toggle { padding: 6px 10px; }
+
+  /* Sections */
+  .section { padding: 60px 0; }
+  .container { padding: 0 20px; }
+  .section-header { margin-bottom: 32px; }
+
+  /* Hero */
+  .hero { padding-top: calc(var(--nav-h) + 24px); gap: 32px; }
+  .hero-badge { font-size: 0.8rem; }
+  .hero-phone { width: 200px; }
+  .floating-card { display: none; }
+  .hero-stats { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: 0.72rem; }
+  .stat-divider { display: none; }
+  .ashoka-chakra { display: none; }
+
+  /* Journey — step pills scroll horizontally */
+  .step-pills {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 8px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .step-pills::-webkit-scrollbar { display: none; }
+  .step-pill {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .step-card { padding: 24px 20px; }
+  .journey-nav { gap: 12px; }
+  .journey-nav button { min-height: 48px; }
+
+  /* Timeline */
+  .countdown-cards { grid-template-columns: 1fr 1fr; }
+  .reminder-buttons { flex-wrap: wrap; gap: 10px; }
+  .reminder-btn { min-height: 44px; }
+
+  /* DYK */
+  .dyk-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .dyk-card { height: 180px; }
+
+  /* Quiz */
+  .quiz-container { padding: 24px 20px; }
+  .quiz-option { min-height: 52px; padding: 14px 16px; }
+
+  /* Chatbot */
+  .chat-window {
+    height: 380px;
+    min-height: 0;
+  }
+  .chat-input { font-size: 16px; } /* prevents iOS zoom */
+  .voice-btn, .send-btn { width: 48px; height: 48px; flex-shrink: 0; }
+  .quick-q { min-height: 40px; font-size: 0.82rem; }
+
+  /* Ticker */
+  .facts-ticker { height: 36px; }
+  .ticker-label { font-size: 0.65rem; padding: 0 10px; }
+  .ticker-item  { font-size: 0.72rem; padding: 0 18px; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer { padding: 40px 0 0; }
+
+  /* Toast */
+  .progress-toast {
+    left: 16px; right: 16px;
+    bottom: calc(48px + env(safe-area-inset-bottom));
+    max-width: none;
+    border-radius: var(--radius-md);
+  }
+
+  /* State picker */
+  .state-picker-card { padding: 20px 16px; }
+  .state-select { font-size: 16px; } /* prevents iOS zoom */
+  .register-now-btn { width: 100%; justify-content: center; }
 }
 
+/* ── 480px — mobile ─────────────────────────────────────────── */
 @media (max-width: 480px) {
-  .container { padding:0 16px; }
-  .hero-actions { flex-direction:column; align-items:stretch; }
-  .btn-primary, .btn-ghost { justify-content:center; }
-  .hero-stats { gap:12px; }
-  .stat-num { font-size:1.2rem; }
-  .step-pills { gap:6px; }
-  .step-pill { padding:6px 12px; font-size:0.76rem; }
-  .step-card { padding:24px; }
-  .journey-nav { flex-direction:column; gap:12px; }
-  .journey-nav button { width:100%; justify-content:center; }
-  .dyk-grid { grid-template-columns:1fr; }
-  .result-share-bar { flex-direction:column; }
+  .container { padding: 0 16px; }
+
+  /* Hero */
+  .hero { gap: 24px; }
+  .hero-visual { display: none; } /* hide phone mockup on small phones */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .btn-primary, .btn-ghost { justify-content: center; width: 100%; min-height: 52px; }
+  .hero-stats { gap: 12px; }
+  .stat-num { font-size: 1.2rem; }
+
+  /* Journey */
+  .step-card { padding: 20px 16px; }
+  .checklist-item { font-size: 0.88rem; gap: 10px; }
+  .journey-nav { flex-direction: column; gap: 10px; }
+  .journey-nav button { width: 100%; justify-content: center; min-height: 52px; }
+
+  /* DYK */
+  .dyk-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dyk-card { height: 170px; }
+
+  /* Quiz */
+  .quiz-container { padding: 20px 16px; border-radius: var(--radius-lg); }
+  .quiz-option { padding: 12px 14px; font-size: 0.88rem; }
+  .result-share-bar { flex-direction: column; align-items: stretch; }
+  .share-btn { justify-content: center; min-height: 44px; }
+  .result-actions { flex-direction: column; gap: 10px; }
+  .result-actions button { width: 100%; justify-content: center; min-height: 52px; }
+
+  /* Chatbot */
+  .chatbot-layout { gap: 16px; }
+  .chat-window { height: 340px; }
+  .chatbot-tips { display: none; }
+  .quick-questions {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .quick-questions::-webkit-scrollbar { display: none; }
+  .quick-q { flex-shrink: 0; white-space: nowrap; }
+
+  /* Ticker */
+  .ticker-label { display: none; }
+
+  /* Footer */
+  .footer-bottom p { font-size: 0.78rem; }
+
+  /* Section headers */
+  .section-tag { font-size: 0.72rem; }
+
+  /* DYK header */
+  .dyk-section .section-title { font-size: 1.4rem; }
 }
 
+/* ── 360px — very small phones ──────────────────────────────── */
+@media (max-width: 360px) {
+  :root { --nav-h: 56px; }
+  .container { padding: 0 12px; }
+  .navbar { padding: 0 12px; }
+  .nav-title { font-size: 0.95rem; }
+  .hero-title { font-size: 1.75rem; }
+  .btn-primary, .btn-ghost { font-size: 0.88rem; padding: 12px 18px; }
+  .step-pill { font-size: 0.72rem; padding: 6px 10px; }
+  .chat-window { height: 300px; }
+  .dyk-card { height: 160px; }
+  .quiz-option { font-size: 0.82rem; }
+}
+
+/* ── TOUCH / HOVER BEHAVIOUR ────────────────────────────────── */
 /* Hide custom cursor on touch-only devices */
 @media (hover: none) and (pointer: coarse) {
-  .cursor-dot, .cursor-ring, .cursor-canvas { display:none; }
+  .cursor-dot, .cursor-ring, .cursor-canvas { display: none !important; }
   body, a, button, input, select, [onclick] { cursor: auto; }
+
+  /* Improve tap targets */
+  .nav-link, .mobile-menu a, .quick-q, .step-pill { min-height: 44px; }
+
+  /* DYK — tap works via JS toggle, no :hover needed */
+  .dyk-card:active .dyk-inner { transform: rotateY(180deg); }
+}
+
+/* ── REDUCED MOTION (accessibility) ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.1ms !important;
+  }
+  .ticker-track { animation: none; }
+  .ashoka-chakra { animation: none; }
+  .hero-orb { animation: none; }
+  .floating-card { animation: none; }
+  .animate-in { animation: none; opacity: 1; }
+}
+
+/* ── PRINT ──────────────────────────────────────────────────── */
+@media print {
+  .navbar, .facts-ticker, .cursor-dot, .cursor-ring,
+  .cursor-canvas, .progress-toast, .badge-modal-overlay,
+  .hero-visual, .ashoka-chakra { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .section { padding: 20px 0; }
 }
 
 /* ── HERO PARTICLES CANVAS OVERRIDE ─────────────────────────── */
-#heroParticles { position:absolute; inset:0; pointer-events:none; }
+#heroParticles { position: absolute; inset: 0; pointer-events: none; }
+
+/* ── OVERFLOW GUARD ─────────────────────────────────────────── */
+html, body { max-width: 100%; overflow-x: hidden; }
 

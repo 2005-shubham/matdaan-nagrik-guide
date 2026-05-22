@@ -823,10 +823,19 @@ function askQuick(question) {
   const input = document.getElementById('chatInput');
   if (input) input.value = question;
   sendMessage();
+  // On mobile, scroll chat into view after submitting
+  if (window.innerWidth <= 768) {
+    setTimeout(() => {
+      document.getElementById('chatbot')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
 }
 
 function handleChatKeypress(e) {
-  if (e.key === 'Enter') sendMessage();
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    sendMessage();
+  }
 }
 
 function sendMessage() {
@@ -1012,9 +1021,9 @@ function toggleTheme() {
 function applyTheme(mode, animate) {
   const body = document.body;
   const label = document.getElementById('themeLabel');
+  const metaTheme = document.getElementById('metaThemeColor');
 
   if (animate) {
-    // Ripple flash overlay for smooth transition feel
     const flash = document.createElement('div');
     flash.style.cssText = `
       position:fixed;inset:0;z-index:99996;pointer-events:none;
@@ -1031,10 +1040,12 @@ function applyTheme(mode, animate) {
     body.classList.add('light-mode');
     body.classList.remove('dark-mode');
     if (label) label.textContent = 'Night';
+    if (metaTheme) metaTheme.setAttribute('content', '#EFF3FB');
   } else {
     body.classList.add('dark-mode');
     body.classList.remove('light-mode');
     if (label) label.textContent = 'Day';
+    if (metaTheme) metaTheme.setAttribute('content', '#05090F');
   }
   localStorage.setItem('votesmart_theme', mode);
 }
